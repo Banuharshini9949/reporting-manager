@@ -1,38 +1,184 @@
-.App {
+/* === GENERAL LAYOUT === */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.main-content {
+  flex-grow: 1;
+  padding: 30px;
+  background-color: #f8f9fa;
+}
+
+/* === SIDEBAR === */
+.sidebar {
+  width: 250px;
+  background-color: #ffffff;
+  border-right: 1px solid #dee2e6;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 15px 10px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.profile-section {
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.profile-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #0d6efd20;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.profile-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.role {
+  font-size: 13px;
+  color: #777;
+  margin-top: -5px;
+}
+
+/* Sidebar Links */
+.nav-link {
+  color: #333;
+  font-weight: 500;
+  padding: 10px 15px;
+  border-radius: 8px;
+  transition: 0.2s;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.nav-link:hover {
+  background-color: #f2f4f8;
+  color: #0d6efd;
+  text-decoration: none;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.nav-link.active {
+  background-color: #e9f2ff;
+  color: #0d6efd;
+  font-weight: 600;
+}
+
+/* Logout button */
+.logout-section button {
+  border-radius: 25px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.logout-section button:hover {
+  background-color: #0d6efd;
+  color: #fff;
+}
+
+/* === DASHBOARD === */
+.dashboard h2 {
+  font-weight: 600;
+  color: #212529;
+}
+
+.summary-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: 0.2s;
+}
+
+.summary-card:hover {
+  transform: translateY(-3px);
+}
+
+.summary-card h5 {
+  color: #555;
+  font-weight: 500;
+}
+
+.summary-card h2 {
+  font-weight: 700;
+  color: #0d6efd;
+}
+
+/* === FILTERS === */
+.filters-section {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 15px 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.filters-section select,
+.filters-section input[type="date"] {
+  border-radius: 6px;
+  border-color: #dee2e6;
+  font-size: 14px;
+}
+
+/* === TABLE === */
+.table th {
+  background-color: #f1f3f6;
+  font-weight: 600;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+.badge {
+  font-size: 13px;
+  padding: 6px 10px;
+}
+
+.btn {
+  border-radius: 6px;
+}
+
+/* === MODAL === */
+.modal-content {
+  border-radius: 15px;
+}
+
+.modal-title {
+  font-weight: 600;
+}
+
+textarea.form-control {
+  resize: none;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 992px) {
+  .sidebar {
+    width: 220px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .filters-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none; /* You can later add a toggle sidebar if needed */
+  }
+
+  .main-content {
+    padding: 15px;
   }
 }
